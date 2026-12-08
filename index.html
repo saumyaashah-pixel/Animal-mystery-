@@ -1,325 +1,368 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Animal Yes-or-No Key</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Yes-or-No Key</title>
 
-  <style>
-    body {
-      margin: 0;
-      padding: 20px;
-      min-height: 100vh;
-      background: #eef5df;
-      color: #20332a;
-      font-family: Arial, sans-serif;
-    }
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  background: #eef5df;
+  color: #20332a;
+  font-family: Arial, sans-serif;
+}
 
-    main {
-      max-width: 700px;
-      margin: 0 auto;
-      text-align: center;
-    }
+main {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
 
-    .status, .card {
-      background: white;
-      border-radius: 14px;
-      padding: 18px;
-      margin: 16px 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
+.status, .card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
 
-    .status {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
+.status {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-    #timer {
-      color: #a02f2f;
-      font-weight: bold;
-    }
+#timer {
+  color: #a02f2f;
+  font-weight: bold;
+}
 
-    #animalImage {
-      display: none;
-      width: 100%;
-      height: 350px;
-      object-fit: cover;
-      border-radius: 12px;
-    }
+#animalImage {
+  display: none;
+  width: 100%;
+  height: 350px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #e8f2df;
+}
 
-    .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-    }
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
 
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 14px 28px;
-      background: #4f886a;
-      color: white;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 28px;
+  background: #4f886a;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
 
-    button:hover {
-      background: #35694e;
-    }
+#restartButton {
+  display: none;
+  margin: 16px auto 0;
+  background: #3d6fa6;
+}
 
-    #restartButton {
-      display: none;
-      margin: 16px auto 0;
-      background: #3d6fa6;
-    }
-
-    @media (max-width: 500px) {
-      .status {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      #animalImage {
-        height: 250px;
-      }
-    }
-  </style>
+@media(max-width:500px) {
+  .status {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #animalImage {
+    height: 250px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main>
-    <h1>Animal Yes-or-No Key</h1>
-    <p>Answer each question. The animal picture will appear at the end!</p>
+<main>
+<h1>Animal Yes-or-No Key</h1>
+<p>Answer each question. The animal picture will appear at the end!</p>
 
-    <div class="status">
-      <span id="questionCount">Question 1</span>
-      <span id="timer">Time: 60 seconds</span>
-    </div>
+<div class="status">
+  <span id="questionCount">Question 1</span>
+  <span id="timer">Time: 60 seconds</span>
+</div>
 
-    <section class="card">
-      <h2 id="question">Does it have a backbone?</h2>
+<section class="card">
+  <h2 id="question">Does it have a backbone?</h2>
 
-      <div class="buttons" id="answerButtons">
-        <button id="yesButton">Yes</button>
-        <button id="noButton">No</button>
-      </div>
+  <div class="buttons" id="answerButtons">
+    <button id="yesButton" type="button">Yes</button>
+    <button id="noButton" type="button">No</button>
+  </div>
 
-      <img id="animalImage" alt="The animal you found">
+  <img id="animalImage" alt="Animal picture">
 
-      <h2 id="animalName"></h2>
-      <p id="animalDetails"></p>
+  <h2 id="animalName"></h2>
+  <p id="animalDetails"></p>
 
-      <button id="restartButton">Play Again</button>
-    </section>
-  </main>
+  <button id="restartButton" type="button">Play Again</button>
+</section>
+</main>
 
-  <script>
-    const key = {
-      start: {
-        question: "Does it have a backbone?",
-        yes: "feathers",
-        no: "sixLegs"
-      },
+<script>
+const key = {
+  start: {
+    question: "Does it have a backbone?",
+    yes: "feathers",
+    no: "sixLegs"
+  },
 
-      feathers: {
-        question: "Does it have feathers?",
-        yes: "bird",
-        no: "fins"
-      },
+  feathers: {
+    question: "Does it have feathers?",
+    yes: "bird",
+    no: "fins"
+  },
 
-      fins: {
-        question: "Does it have fins and gills?",
-        yes: "fish",
-        no: "moistSkin"
-      },
+  fins: {
+    question: "Does it have fins and gills?",
+    yes: "fish",
+    no: "moistSkin"
+  },
 
-      moistSkin: {
-        question: "Does it have moist skin?",
-        yes: "frog",
-        no: "dryScales"
-      },
+  moistSkin: {
+    question: "Does it have moist skin?",
+    yes: "frog",
+    no: "dryScales"
+  },
 
-      dryScales: {
-        question: "Does it have dry, scaly skin?",
-        yes: "lizard",
-        no: "cat"
-      },
+  dryScales: {
+    question: "Does it have dry, scaly skin?",
+    yes: "lizard",
+    no: "cat"
+  },
 
-      sixLegs: {
-        question: "Does it have six legs?",
-        yes: "butterfly",
-        no: "eightLegs"
-      },
+  sixLegs: {
+    question: "Does it have six legs?",
+    yes: "butterfly",
+    no: "eightLegs"
+  },
 
-      eightLegs: {
-        question: "Does it have eight legs?",
-        yes: "spider",
-        no: "shell"
-      },
+  eightLegs: {
+    question: "Does it have eight legs?",
+    yes: "spider",
+    no: "shell"
+  },
 
-      shell: {
-        question: "Does it have a shell?",
-        yes: "snail",
-        no: "earthworm"
-      },
+  shell: {
+    question: "Does it have a shell?",
+    yes: "snail",
+    no: "earthworm"
+  },
 
-      bird: {
-        animal: "Bird",
-        group: "Vertebrate - Aves",
-        image: "https://loremflickr.com/700/450/bird?lock=31",
-        fact: "Birds have feathers, wings and beaks."
-      },
+  bird: {
+    animal: "Bird",
+    group: "Vertebrate - Aves",
+    image: "https://loremflickr.com/700/450/bird?lock=31",
+    fact: "Birds have feathers, wings and beaks."
+  },
 
-      fish: {
-        animal: "Fish",
-        group: "Vertebrate - Pisces",
-        image: "https://loremflickr.com/700/450/tropicalfish?lock=32",
-        fact: "Fish have fins and gills and live in water."
-      },
+  fish: {
+    animal: "Fish",
+    group: "Vertebrate - Pisces",
+    image: "https://loremflickr.com/700/450/tropicalfish?lock=32",
+    fact: "Fish have fins and gills and live in water."
+  },
 
-      frog: {
-        animal: "Frog",
-        group: "Vertebrate - Amphibia",
-        image: "https://loremflickr.com/700/450/frog?lock=33",
-        fact: "Frogs have moist skin."
-      },
+  frog: {
+    animal: "Frog",
+    group: "Vertebrate - Amphibia",
+    image: "https://loremflickr.com/700/450/frog?lock=33",
+    fact: "Frogs have moist skin."
+  },
 
-      lizard: {
-        animal: "Lizard",
-        group: "Vertebrate - Reptilia",
-        image: "https://loremflickr.com/700/450/lizard?lock=35",
-        fact: "Lizards have dry, scaly skin."
-      },
+  lizard: {
+    animal: "Lizard",
+    group: "Vertebrate - Reptilia",
+    image: "https://loremflickr.com/700/450/lizard?lock=35",
+    fact: "Lizards have dry, scaly skin."
+  },
 
-      cat: {
-        animal: "Cat",
-        group: "Vertebrate - Mammalia",
-        image: "https://loremflickr.com/700/450/cat?lock=34",
-        fact: "Cats have fur and feed milk to their young."
-      },
+  cat: {
+    animal: "Cat",
+    group: "Vertebrate - Mammalia",
+    image: "https://loremflickr.com/700/450/cat?lock=34",
+    fact: "Cats have fur and feed milk to their young."
+  },
 
-      butterfly: {
-        animal: "Butterfly",
-        group: "Invertebrate - Insecta",
-        image: "https://loremflickr.com/700/450/butterfly?lock=36",
-        fact: "Butterflies have six legs."
-      },
+  butterfly: {
+    animal: "Butterfly",
+    group: "Invertebrate - Insecta",
+    image: "https://loremflickr.com/700/450/butterfly?lock=36",
+    fact: "Butterflies have six legs."
+  },
 
-      spider: {
-        animal: "Spider",
-        group: "Invertebrate - Arachnida",
-        image: "https://loremflickr.com/700/450/spider?lock=37",
-        fact: "Spiders have eight legs."
-      },
+  spider: {
+    animal: "Spider",
+    group: "Invertebrate - Arachnida",
+    image: "https://loremflickr.com/700/450/spider?lock=37",
+    fact: "Spiders have eight legs."
+  },
 
-      snail: {
-        animal: "Snail",
-        group: "Invertebrate - Mollusca",
-        image: "https://loremflickr.com/700/450/snail?lock=38",
-        fact: "Snails have soft bodies and usually have shells."
-      },
+  snail: {
+    animal: "Snail",
+    group: "Invertebrate - Mollusca",
+    image: "https://loremflickr.com/700/450/snail?lock=38",
+    fact: "Snails have soft bodies and usually have shells."
+  },
 
-      earthworm: {
-        animal: "Earthworm",
-        group: "Invertebrate - Annelida",
-        image: "https://loremflickr.com/700/450/earthworm?lock=39",
-        fact: "Earthworms have long, divided bodies."
-      }
-    };
+  earthworm: {
+    animal: "Earthworm",
+    group: "Invertebrate - Annelida",
+    image: "https://loremflickr.com/700/450/earthworm?lock=39",
+    fact: "Earthworms have long, divided bodies."
+  }
+};
 
-    let currentStep = "start";
-    let questionNumber = 1;
-    let secondsLeft = 60;
-    let timerId;
+let currentStep = "start";
+let questionNumber = 1;
+let secondsLeft = 60;
+let timerId;
 
-    const questionText = document.getElementById("question");
-    const questionCount = document.getElementById("questionCount");
-    const timerText = document.getElementById("timer");
-    const image = document.getElementById("animalImage");
-    const animalName = document.getElementById("animalName");
-    const animalDetails = document.getElementById("animalDetails");
-    const answerButtons = document.getElementById("answerButtons");
-    const restartButton = document.getElementById("restartButton");
+const questionText = document.getElementById("question");
+const questionCount = document.getElementById("questionCount");
+const timerText = document.getElementById("timer");
+const image = document.getElementById("animalImage");
+const animalName = document.getElementById("animalName");
+const animalDetails = document.getElementById("animalDetails");
+const answerButtons = document.getElementById("answerButtons");
+const restartButton = document.getElementById("restartButton");
 
-    function showStep() {
-      const step = key[currentStep];
+function showStep() {
+  const step = key[currentStep];
 
-      if (step.animal) {
-        showAnimal(step);
-        return;
-      }
+  if (step.animal) {
+    showAnimal(step);
+    return;
+  }
 
-      questionText.textContent = step.question;
-      questionCount.textContent = "Question " + questionNumber;
-    }
+  questionText.textContent = step.question;
+  questionCount.textContent = "Question " + questionNumber;
+}
 
-    function answer(isYes) {
-      const step = key[currentStep];
-      currentStep = isYes ? step.yes : step.no;
-      questionNumber++;
-      showStep();
-    }
+function answer(isYes) {
+  const step = key[currentStep];
+  currentStep = isYes ? step.yes : step.no;
+  questionNumber++;
+  showStep();
+}
 
-    function showAnimal(animal) {
+function makeAnimalFallback(name) {
+  const emojis = {
+    Bird: "🐦",
+    Fish: "🐠",
+    Frog: "🐸",
+    Lizard: "🦎",
+    Cat: "🐱",
+    Butterfly: "🦋",
+    Spider: "🕷️",
+    Snail: "🐌",
+    Earthworm: "🪱"
+  };
+
+  const emoji = emojis[name] || "🐾";
+
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg"
+  width="700" height="450" viewBox="0 0 700 450">
+    <rect width="700" height="450" rx="28" fill="#e8f2df"/>
+    <circle cx="350" cy="210" r="135" fill="white"/>
+    <text x="350" y="265" text-anchor="middle"
+    font-size="175">${emoji}</text>
+    <text x="350" y="395" text-anchor="middle"
+    font-family="Arial" font-size="34" fill="#20332a">${name}</text>
+  </svg>`;
+
+  return "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(svg);
+}
+
+function showAnimal(animal) {
+  clearInterval(timerId);
+
+  questionText.textContent = "You found it!";
+  questionCount.textContent = "Finished";
+  answerButtons.style.display = "none";
+
+  image.onerror = function() {
+    this.onerror = null;
+    this.src = makeAnimalFallback(animal.animal);
+  };
+
+  image.src = animal.image;
+  image.alt = animal.animal;
+  image.style.display = "block";
+
+  animalName.textContent = animal.animal;
+  animalDetails.textContent =
+    animal.group + ". " + animal.fact;
+
+  restartButton.style.display = "inline-block";
+}
+
+function startGame() {
+  clearInterval(timerId);
+
+  currentStep = "start";
+  questionNumber = 1;
+  secondsLeft = 60;
+
+  questionText.style.display = "block";
+  answerButtons.style.display = "flex";
+  image.style.display = "none";
+
+  image.onerror = null;
+  image.removeAttribute("src");
+
+  animalName.textContent = "";
+  animalDetails.textContent = "";
+  restartButton.style.display = "none";
+
+  timerText.textContent = "Time: 60 seconds";
+
+  showStep();
+
+  timerId = setInterval(function() {
+    secondsLeft--;
+
+    timerText.textContent =
+      "Time: " + secondsLeft + " seconds";
+
+    if (secondsLeft <= 0) {
       clearInterval(timerId);
-
-      questionText.textContent = "You found it!";
-      questionCount.textContent = "Finished";
+      questionText.textContent = "Time is up! Try again.";
       answerButtons.style.display = "none";
-
-      image.src = animal.image;
-      image.alt = animal.animal;
-      image.style.display = "block";
-
-      animalName.textContent = animal.animal;
-      animalDetails.textContent = animal.group + ". " + animal.fact;
+      questionCount.textContent = "Finished";
       restartButton.style.display = "inline-block";
     }
+  }, 1000);
+}
 
-    function startGame() {
-      clearInterval(timerId);
+document.getElementById("yesButton")
+  .addEventListener("click", function() {
+    answer(true);
+  });
 
-      currentStep = "start";
-      questionNumber = 1;
-      secondsLeft = 60;
+document.getElementById("noButton")
+  .addEventListener("click", function() {
+    answer(false);
+  });
 
-      questionText.style.display = "block";
-      answerButtons.style.display = "flex";
-      image.style.display = "none";
-      animalName.textContent = "";
-      animalDetails.textContent = "";
-      restartButton.style.display = "none";
-      timerText.textContent = "Time: 60 seconds";
+restartButton.addEventListener("click", startGame);
 
-      showStep();
-
-      timerId = setInterval(function () {
-        secondsLeft--;
-        timerText.textContent = "Time: " + secondsLeft + " seconds";
-
-        if (secondsLeft <= 0) {
-          clearInterval(timerId);
-          questionText.textContent = "Time is up! Try again.";
-          answerButtons.style.display = "none";
-          questionCount.textContent = "Finished";
-          restartButton.style.display = "inline-block";
-        }
-      }, 1000);
-    }
-
-    document.getElementById("yesButton").addEventListener("click", function () {
-      answer(true);
-    });
-
-    document.getElementById("noButton").addEventListener("click", function () {
-      answer(false);
-    });
-
-    restartButton.addEventListener("click", startGame);
-
-    startGame();
-  </script>
+startGame();
+</script>
 </body>
-</html> https://notepad.js.org/ 
+</html> 
