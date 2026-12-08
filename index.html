@@ -1,368 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Animal Yes-or-No Key</title>
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creature Clue Quest</title>
 <style>
-body {
-  margin: 0;
-  padding: 20px;
-  min-height: 100vh;
-  background: #eef5df;
-  color: #20332a;
-  font-family: Arial, sans-serif;
-}
-
-main {
-  max-width: 700px;
-  margin: auto;
-  text-align: center;
-}
-
-.status, .card {
-  background: white;
-  border-radius: 14px;
-  padding: 18px;
-  margin: 16px 0;
-  box-shadow: 0 4px 12px rgba(0,0,0,.1);
-}
-
-.status {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-#timer {
-  color: #a02f2f;
-  font-weight: bold;
-}
-
-#animalImage {
-  display: none;
-  width: 100%;
-  height: 350px;
-  object-fit: contain;
-  border-radius: 12px;
-  background: #e8f2df;
-}
-
-.buttons {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-}
-
-button {
-  border: 0;
-  border-radius: 10px;
-  padding: 14px 28px;
-  background: #4f886a;
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-#restartButton {
-  display: none;
-  margin: 16px auto 0;
-  background: #3d6fa6;
-}
-
-@media(max-width:500px) {
-  .status {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  #animalImage {
-    height: 250px;
-  }
-}
-</style>
-</head>
-
-<body>
-<main>
-<h1>Animal Yes-or-No Key</h1>
-<p>Answer each question. The animal picture will appear at the end!</p>
-
-<div class="status">
-  <span id="questionCount">Question 1</span>
-  <span id="timer">Time: 60 seconds</span>
-</div>
-
-<section class="card">
-  <h2 id="question">Does it have a backbone?</h2>
-
-  <div class="buttons" id="answerButtons">
-    <button id="yesButton" type="button">Yes</button>
-    <button id="noButton" type="button">No</button>
-  </div>
-
-  <img id="animalImage" alt="Animal picture">
-
-  <h2 id="animalName"></h2>
-  <p id="animalDetails"></p>
-
-  <button id="restartButton" type="button">Play Again</button>
-</section>
-</main>
-
+:root{--ink:#183b43;--teal:#187d78}*{box-sizing:border-box}body{margin:0;padding:18px;font-family:Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#dff5f0,#fff5d9);min-height:100vh}
+main{max-width:850px;margin:auto}header,.panel{background:#ffffffed;border:1px solid #cfe7df;border-radius:22px;padding:22px;margin:12px 0;box-shadow:0 8px 25px #234d4812}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-weight:900;color:var(--teal)}nav,.actions,.answers{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{border:0;border-radius:13px;padding:12px 18px;font-size:16px;font-weight:bold;cursor:pointer;touch-action:manipulation}.nav{background:#e8f7f1;color:var(--ink)}.primary,.yes{background:#187d78;color:white}.no{background:#ed8068;color:white}.secondary{background:#fff;border:2px solid #b9ddd4;color:var(--teal)}
+.hero{text-align:center;padding:38px 22px}.art{font-size:54px;margin:18px}h1{font-size:clamp(32px,7vw,54px);color:#164c50;margin:10px}h2{margin-top:5px}.muted{color:#557078;line-height:1.6}.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px}.pill{background:#e8f7f1;padding:9px 13px;border-radius:30px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:18px 0}.animal,.sticker{background:#f2faf7;border:1px solid #d7ebe4;border-radius:15px;padding:13px;text-align:center}.emoji{font-size:30px;display:block;margin-bottom:5px}
+.hide{display:none!important}.answers{margin:25px}.answers button{min-width:130px;font-size:19px;padding:16px}.progress{height:9px;background:#e4efeb;border-radius:20px;overflow:hidden;margin:18px 0}.bar{height:100%;background:#36a69b;width:0}.question{text-align:center;font-size:clamp(24px,5vw,36px);padding:20px 0}.hint{background:#fff8df;border-radius:13px;padding:12px;text-align:center}.result{text-align:center}.big{font-size:85px}.fact{background:#eff9f5;border-radius:15px;padding:15px;text-align:left;margin:15px auto;max-width:600px}.locked{opacity:.35;filter:grayscale(1)}footer{text-align:center;color:#557078;padding:15px}
+</style></head><body><main>
+<header><div class="brand">🧭 CREATURE CLUE QUEST</div><nav><button class="nav" onclick="page('home')">Home</button><button class="nav" onclick="page('how')">How to play</button><button class="nav" onclick="page('book')">🏅 Sticker book</button></nav></header>
+<section id="home" class="panel hero"><div class="art">🦉 🐢 🐠 🦋 🐙</div><p class="brand">A MINI BIOLOGY ADVENTURE</p><h1>The Creature<br>Clue Quest</h1><p class="muted">Think of one creature from the field guide. Follow the two-choice clues and see if the key can discover your mystery animal!</p><div class="pills"><span class="pill">🌿 22 creatures</span><span class="pill">🔎 Yes-or-no clues</span><span class="pill">✨ Collect badges</span></div><p class="pill">🏅 <span id="homeCount">0</span> / 22 discoveries</p><div class="actions"><button class="primary" onclick="start()">Start the quest →</button><button class="secondary" onclick="page('how')">How to play</button></div></section>
+<section id="how" class="panel hide"><h2>📖 How to play</h2><p class="muted">A dichotomous key identifies living things using a series of two-choice questions.</p><ol class="muted"><li>Choose one creature from the field guide and keep it secret.</li><li>Read each clue carefully.</li><li>Tap YES or NO to answer for your chosen creature.</li><li>Discover the animal and collect its badge!</li></ol><button class="primary" onclick="page('home')">Got it!</button></section>
+<section id="guide" class="panel hide"><h2>🌱 Pick a mystery creature</h2><p class="muted">Choose one in your mind. Don't tap its name or tell anyone!</p><div id="animals" class="grid"></div><div class="actions"><button class="primary" onclick="begin()">I've chosen — start clues!</button></div></section>
+<section id="game" class="panel hide"><p class="brand" id="number">CLUE 1</p><div class="progress"><div id="bar" class="bar"></div></div><h2 id="question" class="question"></h2><p class="hint" id="hint"></p><p class="muted" style="text-align:center">Answer for the creature you secretly chose.</p><div class="answers"><button class="yes" onclick="answer(true)">✓ YES</button><button class="no" onclick="answer(false)">✕ NO</button></div><p id="remaining" class="muted" style="text-align:center"></p></section>
+<section id="result" class="panel result hide"><p class="brand">✨ NEW FIELD GUIDE BADGE</p><div class="big" id="resultEmoji">🎉</div><h2>Mystery solved!</h2><h2 id="resultName"></h2><p id="resultGroup" class="muted"></p><div class="fact"><b>🌱 Field note</b><p id="fact"></p><b>🏡 Habitat</b><p id="habitat"></p></div><div class="actions"><button class="primary" onclick="start()">Play again</button><button class="secondary" onclick="page('book')">Sticker book</button><button class="secondary" onclick="page('home')">Home</button></div></section>
+<section id="book" class="panel hide"><h2>🏅 Field-guide sticker book</h2><p class="muted">Every creature you discover earns a badge. Can you collect them all?</p><p class="pill"><span id="bookCount">0</span> / 22 collected</p><div id="stickers" class="grid"></div><button class="secondary" onclick="page('home')">Back home</button></section>
+<footer>Observe carefully. Every clue leads somewhere! 🌿</footer></main>
 <script>
-const key = {
-  start: {
-    question: "Does it have a backbone?",
-    yes: "feathers",
-    no: "sixLegs"
-  },
-
-  feathers: {
-    question: "Does it have feathers?",
-    yes: "bird",
-    no: "fins"
-  },
-
-  fins: {
-    question: "Does it have fins and gills?",
-    yes: "fish",
-    no: "moistSkin"
-  },
-
-  moistSkin: {
-    question: "Does it have moist skin?",
-    yes: "frog",
-    no: "dryScales"
-  },
-
-  dryScales: {
-    question: "Does it have dry, scaly skin?",
-    yes: "lizard",
-    no: "cat"
-  },
-
-  sixLegs: {
-    question: "Does it have six legs?",
-    yes: "butterfly",
-    no: "eightLegs"
-  },
-
-  eightLegs: {
-    question: "Does it have eight legs?",
-    yes: "spider",
-    no: "shell"
-  },
-
-  shell: {
-    question: "Does it have a shell?",
-    yes: "snail",
-    no: "earthworm"
-  },
-
-  bird: {
-    animal: "Bird",
-    group: "Vertebrate - Aves",
-    image: "https://loremflickr.com/700/450/bird?lock=31",
-    fact: "Birds have feathers, wings and beaks."
-  },
-
-  fish: {
-    animal: "Fish",
-    group: "Vertebrate - Pisces",
-    image: "https://loremflickr.com/700/450/tropicalfish?lock=32",
-    fact: "Fish have fins and gills and live in water."
-  },
-
-  frog: {
-    animal: "Frog",
-    group: "Vertebrate - Amphibia",
-    image: "https://loremflickr.com/700/450/frog?lock=33",
-    fact: "Frogs have moist skin."
-  },
-
-  lizard: {
-    animal: "Lizard",
-    group: "Vertebrate - Reptilia",
-    image: "https://loremflickr.com/700/450/lizard?lock=35",
-    fact: "Lizards have dry, scaly skin."
-  },
-
-  cat: {
-    animal: "Cat",
-    group: "Vertebrate - Mammalia",
-    image: "https://loremflickr.com/700/450/cat?lock=34",
-    fact: "Cats have fur and feed milk to their young."
-  },
-
-  butterfly: {
-    animal: "Butterfly",
-    group: "Invertebrate - Insecta",
-    image: "https://loremflickr.com/700/450/butterfly?lock=36",
-    fact: "Butterflies have six legs."
-  },
-
-  spider: {
-    animal: "Spider",
-    group: "Invertebrate - Arachnida",
-    image: "https://loremflickr.com/700/450/spider?lock=37",
-    fact: "Spiders have eight legs."
-  },
-
-  snail: {
-    animal: "Snail",
-    group: "Invertebrate - Mollusca",
-    image: "https://loremflickr.com/700/450/snail?lock=38",
-    fact: "Snails have soft bodies and usually have shells."
-  },
-
-  earthworm: {
-    animal: "Earthworm",
-    group: "Invertebrate - Annelida",
-    image: "https://loremflickr.com/700/450/earthworm?lock=39",
-    fact: "Earthworms have long, divided bodies."
-  }
-};
-
-let currentStep = "start";
-let questionNumber = 1;
-let secondsLeft = 60;
-let timerId;
-
-const questionText = document.getElementById("question");
-const questionCount = document.getElementById("questionCount");
-const timerText = document.getElementById("timer");
-const image = document.getElementById("animalImage");
-const animalName = document.getElementById("animalName");
-const animalDetails = document.getElementById("animalDetails");
-const answerButtons = document.getElementById("answerButtons");
-const restartButton = document.getElementById("restartButton");
-
-function showStep() {
-  const step = key[currentStep];
-
-  if (step.animal) {
-    showAnimal(step);
-    return;
-  }
-
-  questionText.textContent = step.question;
-  questionCount.textContent = "Question " + questionNumber;
-}
-
-function answer(isYes) {
-  const step = key[currentStep];
-  currentStep = isYes ? step.yes : step.no;
-  questionNumber++;
-  showStep();
-}
-
-function makeAnimalFallback(name) {
-  const emojis = {
-    Bird: "🐦",
-    Fish: "🐠",
-    Frog: "🐸",
-    Lizard: "🦎",
-    Cat: "🐱",
-    Butterfly: "🦋",
-    Spider: "🕷️",
-    Snail: "🐌",
-    Earthworm: "🪱"
-  };
-
-  const emoji = emojis[name] || "🐾";
-
-  const svg = `
-  <svg xmlns="http://www.w3.org/2000/svg"
-  width="700" height="450" viewBox="0 0 700 450">
-    <rect width="700" height="450" rx="28" fill="#e8f2df"/>
-    <circle cx="350" cy="210" r="135" fill="white"/>
-    <text x="350" y="265" text-anchor="middle"
-    font-size="175">${emoji}</text>
-    <text x="350" y="395" text-anchor="middle"
-    font-family="Arial" font-size="34" fill="#20332a">${name}</text>
-  </svg>`;
-
-  return "data:image/svg+xml;charset=UTF-8," +
-    encodeURIComponent(svg);
-}
-
-function showAnimal(animal) {
-  clearInterval(timerId);
-
-  questionText.textContent = "You found it!";
-  questionCount.textContent = "Finished";
-  answerButtons.style.display = "none";
-
-  image.onerror = function() {
-    this.onerror = null;
-    this.src = makeAnimalFallback(animal.animal);
-  };
-
-  image.src = animal.image;
-  image.alt = animal.animal;
-  image.style.display = "block";
-
-  animalName.textContent = animal.animal;
-  animalDetails.textContent =
-    animal.group + ". " + animal.fact;
-
-  restartButton.style.display = "inline-block";
-}
-
-function startGame() {
-  clearInterval(timerId);
-
-  currentStep = "start";
-  questionNumber = 1;
-  secondsLeft = 60;
-
-  questionText.style.display = "block";
-  answerButtons.style.display = "flex";
-  image.style.display = "none";
-
-  image.onerror = null;
-  image.removeAttribute("src");
-
-  animalName.textContent = "";
-  animalDetails.textContent = "";
-  restartButton.style.display = "none";
-
-  timerText.textContent = "Time: 60 seconds";
-
-  showStep();
-
-  timerId = setInterval(function() {
-    secondsLeft--;
-
-    timerText.textContent =
-      "Time: " + secondsLeft + " seconds";
-
-    if (secondsLeft <= 0) {
-      clearInterval(timerId);
-      questionText.textContent = "Time is up! Try again.";
-      answerButtons.style.display = "none";
-      questionCount.textContent = "Finished";
-      restartButton.style.display = "inline-block";
-    }
-  }, 1000);
-}
-
-document.getElementById("yesButton")
-  .addEventListener("click", function() {
-    answer(true);
-  });
-
-document.getElementById("noButton")
-  .addEventListener("click", function() {
-    answer(false);
-  });
-
-restartButton.addEventListener("click", startGame);
-
-startGame();
-</script>
-</body>
-</html> 
+const A=[
+["Eagle","🦅","Birds · Aves","Mountains, forests and open country","A bird of prey with strong feet and a hooked beak.",[1,0,0,0,0,0,0,0,0,0]],
+["Owl","🦉","Birds · Aves","Woodlands and open habitats","An often nocturnal bird with feathers and excellent hearing.",[1,0,0,0,0,0,0,0,0,1]],
+["Penguin","🐧","Birds · Aves","Southern coastal regions","A flightless bird whose wings help it swim.",[1,0,0,1,0,0,0,0,0,0]],
+["Bat","🦇","Mammals · Mammalia","Caves, trees and buildings","A mammal capable of powered flight.",[0,1,0,0,0,1,0,0,0,0]],
+["Dolphin","🐬","Mammals · Mammalia","Oceans and some rivers","An air-breathing mammal that lives in water.",[0,1,0,0,1,0,0,0,0,0]],
+["Turtle","🐢","Reptiles · Reptilia","Land, freshwater or ocean","A reptile with a protective shell.",[0,0,1,1,0,0,0,0,0,0]],
+["Crocodile","🐊","Reptiles · Reptilia","Rivers, lakes and wetlands","A scaly reptile with powerful jaws.",[0,0,1,0,1,0,0,0,0,0]],
+["Snake","🐍","Reptiles · Reptilia","Forests and grasslands","A reptile with a long body and no limbs.",[0,0,1,0,0,0,0,0,1,0]],
+["Frog","🐸","Amphibians · Amphibia","Ponds and damp places","An amphibian with moist skin; many begin as tadpoles.",[0,0,0,0,0,0,1,0,0,0]],
+["Toad","🐸","Amphibians · Amphibia","Gardens and damp woodland","An amphibian often recognised by its bumpy skin.",[0,0,0,0,0,0,1,0,1,0]],
+["Axolotl","🦎","Amphibians · Amphibia","Freshwater lakes and canals","An amphibian that can retain juvenile features as an adult.",[0,0,0,0,0,0,1,1,0,0]],
+["Newt","🦎","Amphibians · Amphibia","Ponds and damp land","An amphibian that spends part of its life in water.",[0,0,0,0,0,0,1,1,1,0]],
+["Fire salamander","🔥🦎","Amphibians · Amphibia","Cool, damp forests","A salamander with distinctive yellow markings on dark skin.",[0,0,0,0,0,0,1,0,0,1]],
+["Caecilian","🪱","Amphibians · Amphibia","Tropical soil, mostly underground","A limbless amphibian with a long, ringed body.",[0,0,0,0,0,0,1,0,1,1]],
+["Shark","🦈","Fish · Chondrichthyes","Oceans","A fish with a skeleton made mainly of cartilage.",[0,0,1,0,1,0,0,1,0,0]],
+["Seahorse","🐠","Fish · Osteichthyes","Coastal waters and seagrass","A fish that swims upright.",[0,0,1,0,1,0,0,1,1,0]],
+["Pufferfish","🐡","Fish · Osteichthyes","Tropical and subtropical waters","Some species inflate their bodies when threatened.",[0,0,1,0,1,0,0,1,0,1]],
+["Clownfish","🐠","Fish · Osteichthyes","Warm coral reefs","A reef fish often found among sea anemones.",[0,0,0,0,1,0,0,1,0,0]],
+["Goldfish","🐟","Fish · Osteichthyes","Freshwater ponds and aquariums","A freshwater fish commonly kept in ponds and aquariums.",[0,0,0,0,1,0,0,1,1,0]],
+["Salmon","🐟","Fish · Osteichthyes","Ocean and freshwater rivers","Many salmon migrate between the sea and freshwater.",[0,0,0,0,1,0,0,1,1,1]],
+["Butterfly","🦋","Invertebrates · Insecta","Gardens, meadows and forests","An insect with six legs and wings covered in tiny scales.",[0,0,0,0,0,1,0,0,0,0]],
+["Octopus","🐙","Invertebrates · Cephalopoda","Oceans and rocky seabeds","An intelligent sea animal with eight arms.",[0,0,0,0,0,0,0,0,1,1]]
+];
+const F=[["Does it have feathers?","Feathers are a feature of birds."],["Does it have fur or hair?","Mammals usually have hair or fur at some stage."],["Does it have dry, scaly skin?","Many reptiles and some fish have scales."],["Does it have a hard protective shell?","A shell protects the animal's body."],["Does it have fins?","Fins help many aquatic animals move."],["Does it have wings?","Wings can be used for flying or swimming."],["Does it have moist skin?","Moist skin is a feature of many amphibians."],["Does it have gills?","Gills take oxygen from water."],["Does it have a long, limbless body?","Some animals move without legs."],["Does it have a beak?","A beak is a hard mouthpart."]];
+let pool=[],used=[],feature=0,found=new Set();
+function page(id){["home","how","guide","game","result","book"].forEach(x=>document.getElementById(x).classList.toggle("hide",x!==id));if(id==="book")drawBook();document.getElementById("homeCount").textContent=found.size;window.scrollTo(0,0)}
+function drawAnimals(){document.getElementById("animals").innerHTML=A.map(a=>`<div class="animal"><span class="emoji">${a[1]}</span><b>${a[0]}</b></div>`).join("")}
+function start(){drawAnimals();page("guide")}
+function begin(){pool=A.slice();used=[];page("game");next()}
+function next(){if(pool.length===1){win(pool[0]);return}let best=-1,score=999;F.forEach((f,i)=>{if(used.includes(i))return;let y=pool.filter(a=>a[5][i]).length,n=pool.length-y;if(y&&n&&Math.abs(y-n)<score){best=i;score=Math.abs(y-n)}});if(best<0){document.getElementById("question").textContent="The answers don't match our field guide. Please restart.";document.querySelector(".answers").innerHTML='<button class="primary" onclick="start()">Restart quest</button>';return}feature=best;document.getElementById("question").textContent=F[best][0];document.getElementById("hint").textContent="💡 "+F[best][1];document.getElementById("number").textContent="CLUE "+(used.length+1);document.getElementById("bar").style.width=(used.length/F.length*100)+"%";document.getElementById("remaining").textContent=pool.length+" possible creatures remain"}
+function answer(yes){used.push(feature);pool=pool.filter(a=>Boolean(a[5][feature])===yes);if(!pool.length){document.getElementById("question").textContent="Those answers don't match our field guide. Please restart and answer for the same creature.";document.querySelector(".answers").innerHTML='<button class="primary" onclick="start()">Restart quest</button>';return}next()}
+function win(a){found.add(a[0]);document.getElementById("resultEmoji").textContent=a[1];document.getElementById("resultName").textContent=a[0];document.getElementById("resultGroup").textContent=a[2];document.getElementById("habitat").textContent=a[3];document.getElementById("fact").textContent=a[4];page("result")}
+function drawBook(){document.getElementById("bookCount").textContent=found.size;document.getElementById("stickers").innerHTML=A.map(a=>`<div class="sticker ${found.has(a[0])?"":"locked"}"><span class="emoji">${found.has(a[0])?a[1]:"🔒"}</span><b>${found.has(a[0])?a[0]:"Undiscovered"}</b></div>`).join("")}
+drawAnimals();page("home");
+</script></body></html>
